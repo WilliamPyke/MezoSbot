@@ -1,6 +1,7 @@
 // First: it wraps fetch before any module captures it.
 import "./egress.js";
 import { rejectLongRateLimit, watchDiscordRateLimits } from "./discordRateLimits.js";
+import { discordApiBase, discordRestHeaders, discordRestOptions, readDiscordRestProxy } from "./discordRest.js";
 import {
   ActionRowBuilder,
   ButtonBuilder,
@@ -118,10 +119,13 @@ console.log(`[Discord] Gateway intents: ${intents.join(", ")}`);
 
 let discordState = "not_started";
 
+const discordRestProxy = readDiscordRestProxy();
+console.log(`[Discord] REST via ${discordRestProxy ? `proxy ${discordRestProxy.url}` : "discord.com directly"}`);
+
 const client = new Client({
   intents,
   partials: [Partials.Channel],
-  rest: { rejectOnRateLimit: rejectLongRateLimit },
+  rest: { ...discordRestOptions(discordRestProxy), rejectOnRateLimit: rejectLongRateLimit },
 });
 watchDiscordRateLimits(client);
 
@@ -225,8 +229,8 @@ async function checkDiscordRestPreflight(): Promise<
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15_000);
   try {
-    const res = await fetch("https://discord.com/api/v10/gateway/bot", {
-      headers: { Authorization: `Bot ${config.discord.token}` },
+    const res = await fetch(`${discordApiBase(discordRestProxy)}/v10/gateway/bot`, {
+      headers: { ...discordRestHeaders(discordRestProxy), Authorization: `Bot ${config.discord.token}` },
       signal: controller.signal,
     });
     const bodyText = await res.text().catch(() => "");
@@ -1142,7 +1146,7 @@ main().catch((err) => {
 });
 
 async function registerSlashCommands() {
-  const rest = new REST().setToken(config.discord.token);
+  const rest = new REST(discordRestOptions(discordRestProxy)).setToken(config.discord.token);
   await rest.put(
     Routes.applicationCommands(config.discord.clientId),
     { body: commandsData },

@@ -1,0 +1,11 @@
+{
+  // Discord REST proxy for the bot; see index.js. Deploy: `npx wrangler deploy` from this folder.
+  // Secret: `npx wrangler secret put PROXY_SECRET` (same value as the bot's DISCORD_REST_PROXY_SECRET).
+  "name": "mezosbot-discord-proxy",
+  "main": "index.js",
+  "compatibility_date": "2026-08-12",
+  "account_id": "df8279c833d38dca96f9a091ca3a9219",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

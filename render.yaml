@@ -6,6 +6,10 @@
 # MEZOSBOT_RUNTIME_ROLE=bot must be set in the dashboard: the Docker image set it itself, a native
 # service does not, and without it the bot starts in the legacy role.
 #
+# On 2026-12-01 the Ohio IP was blocked too, so Discord REST calls now go through the Worker in
+# deploy/discord-proxy (DISCORD_REST_PROXY_URL and DISCORD_REST_PROXY_SECRET, set in the dashboard).
+# Unset both to talk to discord.com directly again.
+#
 # Variables are set in the dashboard. A free service sleeps after 15 minutes without inbound
 # traffic; deploy/render-keepalive pings /healthz every 10 minutes to keep it awake.
 services:
