@@ -22,6 +22,7 @@ import {
 } from "discord.js";
 import { setDefaultResultOrder } from "node:dns";
 import { config } from "./config.js";
+import { startTaskifyPoller } from "./taskify.js";
 import { formatSats } from "./format.js";
 import { formatTokenAmount } from "./tokens.js";
 import { initEVM, startDepositPoller, registerDepositAddress, recoverPendingWithdrawals, warnIfSatsUnderbacked } from "./evm.js";
@@ -991,6 +992,7 @@ async function main() {
 
   startEventQuestSweeper(client);
   startMultiStepQuestSweeper(client);
+  startTaskifyPoller(client);
 
   initEVM();
   // Decides custody v2 / legacy / paused (deploy/CUSTODY.md) in the

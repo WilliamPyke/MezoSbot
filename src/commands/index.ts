@@ -26,6 +26,7 @@ import * as multi from "./multi.js";
 import * as generate from "./generate.js";
 import * as developerRelay from "./developerRelay.js";
 import * as swap from "./swap.js";
+import * as taskify from "./taskify.js";
 import { gameboyCommands } from "./gameboy.js";
 import { config } from "../config.js";
 
@@ -57,6 +58,7 @@ const baseCommands = [
   multi,
   generate,
   developerRelay,
+  taskify,
 ];
 
 // Merge base commands + gameboy button commands into a single list

@@ -172,6 +172,15 @@ Safety controls: quote TTL, confirm button, slippage floor, daily per-user count
 | `SWAP_MAX_PER_DAY` / `SWAP_MAX_VOLUME_SATS_PER_DAY` | Per-user daily limits |
 | `PROTOCOL_GAS_RESERVE_MIN_SATS` | Protected SATS not available as internal inventory |
 
+## Taskify quest board
+
+The bot polls [Taskify's public feed](https://github.com/Godbrand0/Tasked/blob/main/PUBLIC_API.md) every two minutes and keeps one post per task in the quest channel (`TASKIFY_CHANNEL_ID`). A task is posted while it is listed, funded and taking entries, then edited in place when it moves to judging, is paid out (with the winners), is cancelled or expires. Deleting a post stops the bot posting that task again.
+
+- `/taskify list` shows the tasks open for entries, only to the person who asked.
+- `/taskify subscribe` and `/taskify unsubscribe` give or remove the **Taskify Pings** role. New community tasks ping it; development tasks are posted without a ping.
+
+Apply `migrations/2026-12-07_taskify_posts.sql` first: without the table nothing is posted. The bot needs **View Channel**, **Send Messages** and **Embed Links** in the quest channel, and **Manage Roles** with its own role above **Taskify Pings**. It creates that role on the first `/taskify subscribe`; set `TASKIFY_ROLE_ID` to use an existing role instead. `TASKIFY_ENABLED=false` turns the channel posts off.
+
 ## Developer link relay
 
 Apply `migrations/2026-07-28_developer_relay.sql` before configuring relay routes. The bot requires **View Channel**, **Send Messages**, and **Embed Links** in the developer channel, plus **Send Messages in Threads** and access to each configured private thread.

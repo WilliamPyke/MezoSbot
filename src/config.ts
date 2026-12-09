@@ -251,6 +251,19 @@ export const config = {
     /** Delete duplicate target-link posts in quest channels for N minutes after a claim (0 = off). */
     linkDuplicateDeleteMinutes: parseInt(optional("QUEST_LINK_DUPLICATE_DELETE_MINUTES", "5"), 10),
   },
+  /** Taskify (taskifybounties.com) quest board: posts in a channel, `/taskify`. See src/taskify.ts. */
+  taskify: {
+    /** Turns the channel posts off; `/taskify list` keeps working. */
+    enabled: optionalBool("TASKIFY_ENABLED", true),
+    /** Channel the task posts go in. Empty = no posts. */
+    channelId: optional("TASKIFY_CHANNEL_ID", "1275113826747944992").trim(),
+    apiUrl: optional("TASKIFY_API_URL", "https://www.taskifybounties.com/api/public/v1/tasks").trim(),
+    /** Taskify caches responses for about a minute; polling faster gains nothing. */
+    pollMs: Math.max(60_000, optionalNumber("TASKIFY_POLL_MS", 120_000)),
+    /** Role pinged for new community tasks. Empty = the role named `roleName`, created on first subscribe. */
+    roleId: optional("TASKIFY_ROLE_ID", "").trim(),
+    roleName: optional("TASKIFY_ROLE_NAME", "Taskify Pings").trim() || "Taskify Pings",
+  },
   satscape: {
     /** Discord IDs allowed to toggle SatScape god/admin mode (CSV). Distinct from ADMIN_IDS. */
     adminIds: (process.env.SATSCAPE_ADMIN_IDS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
